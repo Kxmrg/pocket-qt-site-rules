@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "type": "global",
   "id": "pocket-evo.web-rules",
-  "code": 54,
-  "publishedAt": 1795058599,
+  "code": 56,
+  "publishedAt": 1795620675,
   "compatibility": {
     "engine": 1,
     "features": []
@@ -8277,90 +8277,90 @@
             "map": {}
           }
         },
-          {
-            "op": "prepend",
-            "path": "/pages/list/parsers/semantic/fields/cover/candidates",
-            "value": [
-              {
-                "id": "hdarea-full",
-                "read": {
-                  "css": "img.torrent-poster-thumb[data-full]",
-                  "mode": "attribute",
-                  "attribute": "data-full"
-                },
-                "then": [
-                  "url"
-                ]
+        {
+          "op": "prepend",
+          "path": "/pages/list/parsers/semantic/fields/cover/candidates",
+          "value": [
+            {
+              "id": "hdarea-full",
+              "read": {
+                "css": "img.torrent-poster-thumb[data-full]",
+                "mode": "attribute",
+                "attribute": "data-full"
               },
-              {
-                "id": "hdarea-thumb",
-                "read": {
-                  "css": "img.torrent-poster-thumb[src^=\"imdb/thumb/\"], img.torrent-poster-thumb[src^=\"/imdb/thumb/\"], img.torrent-poster-thumb[src^=\"https://hdarea.club/imdb/thumb/\"]",
-                  "mode": "attribute",
-                  "attribute": "src"
-                },
-                "then": [
-                  "url"
-                ]
-              }
-            ]
-          },
-          {
-            "op": "prepend",
-            "path": "/pages/list/parsers/anchor/fields/cover/candidates",
-            "value": [
-              {
-                "id": "hdarea-full",
-                "read": {
-                  "css": "img.torrent-poster-thumb[data-full]",
-                  "mode": "attribute",
-                  "attribute": "data-full"
-                },
-                "then": [
-                  "url"
-                ]
+              "then": [
+                "url"
+              ]
+            },
+            {
+              "id": "hdarea-thumb",
+              "read": {
+                "css": "img.torrent-poster-thumb[src^=\"imdb/thumb/\"], img.torrent-poster-thumb[src^=\"/imdb/thumb/\"], img.torrent-poster-thumb[src^=\"https://hdarea.club/imdb/thumb/\"]",
+                "mode": "attribute",
+                "attribute": "src"
               },
-              {
-                "id": "hdarea-thumb",
-                "read": {
-                  "css": "img.torrent-poster-thumb[src^=\"imdb/thumb/\"], img.torrent-poster-thumb[src^=\"/imdb/thumb/\"], img.torrent-poster-thumb[src^=\"https://hdarea.club/imdb/thumb/\"]",
-                  "mode": "attribute",
-                  "attribute": "src"
-                },
-                "then": [
-                  "url"
-                ]
-              }
-            ]
-          },
-          {
-            "op": "prepend",
-            "path": "/pages/list/parsers/np-div/fields/cover/candidates",
-            "value": [
-              {
-                "id": "hdarea-full",
-                "read": {
-                  "css": "img.torrent-poster-thumb[data-full]",
-                  "mode": "attribute",
-                  "attribute": "data-full"
-                },
-                "then": [
-                  "url"
-                ]
+              "then": [
+                "url"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "prepend",
+          "path": "/pages/list/parsers/anchor/fields/cover/candidates",
+          "value": [
+            {
+              "id": "hdarea-full",
+              "read": {
+                "css": "img.torrent-poster-thumb[data-full]",
+                "mode": "attribute",
+                "attribute": "data-full"
               },
-              {
-                "id": "hdarea-thumb",
-                "read": {
-                  "css": "img.torrent-poster-thumb[src^=\"imdb/thumb/\"], img.torrent-poster-thumb[src^=\"/imdb/thumb/\"], img.torrent-poster-thumb[src^=\"https://hdarea.club/imdb/thumb/\"]",
-                  "mode": "attribute",
-                  "attribute": "src"
-                },
-                "then": [
-                  "url"
-                ]
-              }
-            ]
-          }
+              "then": [
+                "url"
+              ]
+            },
+            {
+              "id": "hdarea-thumb",
+              "read": {
+                "css": "img.torrent-poster-thumb[src^=\"imdb/thumb/\"], img.torrent-poster-thumb[src^=\"/imdb/thumb/\"], img.torrent-poster-thumb[src^=\"https://hdarea.club/imdb/thumb/\"]",
+                "mode": "attribute",
+                "attribute": "src"
+              },
+              "then": [
+                "url"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "prepend",
+          "path": "/pages/list/parsers/np-div/fields/cover/candidates",
+          "value": [
+            {
+              "id": "hdarea-full",
+              "read": {
+                "css": "img.torrent-poster-thumb[data-full]",
+                "mode": "attribute",
+                "attribute": "data-full"
+              },
+              "then": [
+                "url"
+              ]
+            },
+            {
+              "id": "hdarea-thumb",
+              "read": {
+                "css": "img.torrent-poster-thumb[src^=\"imdb/thumb/\"], img.torrent-poster-thumb[src^=\"/imdb/thumb/\"], img.torrent-poster-thumb[src^=\"https://hdarea.club/imdb/thumb/\"]",
+                "mode": "attribute",
+                "attribute": "src"
+              },
+              "then": [
+                "url"
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -8410,8 +8410,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "hxpt",
-      "code": 4,
-      "publishedAt": 1792046231,
+      "code": 6,
+      "publishedAt": 1795620675,
       "architecture": "nexusphp",
       "domains": [
         "www.hxpt.org"
@@ -8428,23 +8428,488 @@
       "patches": [
         {
           "op": "replace",
-          "path": "/pages/list/request/query/resource-tag",
-          "value": {
-            "id": "resource-tag",
-            "input": "tag",
-            "param": "tag_id",
-            "map": {
-              "no-repost": 1,
-              "premiere": 2,
-              "official-release": 3,
-              "diy": 4,
-              "mandarin": 5,
-              "chinese-subtitles": 6,
-              "hdr": 7,
-              "episodic": 23,
-              "completed": 24
+          "path": "/pages/list/request/query",
+          "value": [
+            {
+              "input": "page",
+              "param": "p"
+            },
+            {
+              "input": "pageSize",
+              "param": "limit"
+            },
+            {
+              "input": "query",
+              "param": "search"
+            },
+            {
+              "input": "category",
+              "param": "category_id"
+            },
+            {
+              "input": "tag",
+              "id": "resource-tag",
+              "param": "tag_ids",
+              "map": {
+                "premiere": 6,
+                "no-repost": 8,
+                "mandarin": 9,
+                "chinese-subtitles": 10,
+                "diy": 11,
+                "completed": 14
+              }
+            },
+            {
+              "input": "promotion",
+              "param": "promo",
+              "map": {
+                "normal": "none",
+                "free": "free",
+                "half-download": "half",
+                "double-upload": "x2"
+              }
+            },
+            {
+              "input": "sort",
+              "param": "sort",
+              "map": {
+                "publishedAt": "created",
+                "sizeBytes": "size",
+                "completed": "completed",
+                "leechers": "leechers",
+                "seeders": "seeders"
+              }
             }
-          }
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/pages/list/pagination",
+          "value": [
+            {
+              "kind": "numberedLinks",
+              "selector": "a[href*=\"p=\"]",
+              "parameter": "p"
+            }
+          ]
+        },
+        {
+          "op": "prepend",
+          "path": "/pages/list/parsers",
+          "value": [
+            {
+              "id": "hxpt-torrents",
+              "layout": {
+                "kind": "table",
+                "root": "table.torrents-table",
+                "rows": "tbody > tr[data-torrent-id]",
+                "columns": {
+                  "size": {
+                    "headers": [
+                      "大小",
+                      "Size"
+                    ],
+                    "sortValues": [
+                      "size"
+                    ]
+                  },
+                  "completed": {
+                    "headers": [
+                      "完成",
+                      "Completed"
+                    ],
+                    "sortValues": [
+                      "completed"
+                    ]
+                  }
+                }
+              },
+              "fields": {
+                "resourceId": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": "a.torrents-name[href^=\"/torrent/\"]",
+                        "mode": "attribute",
+                        "attribute": "href"
+                      },
+                      "then": [
+                        {
+                          "regex": "^/torrent/([0-9]+)$",
+                          "group": 1
+                        },
+                        "identifier"
+                      ]
+                    }
+                  ]
+                },
+                "title": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": "a.torrents-name[href^=\"/torrent/\"]",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "trim"
+                      ]
+                    }
+                  ]
+                },
+                "subtitle": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": ".torrents-subtitle",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "trim"
+                      ]
+                    }
+                  ]
+                },
+                "detailUrl": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": "a.torrents-name[href^=\"/torrent/\"]",
+                        "mode": "attribute",
+                        "attribute": "href"
+                      },
+                      "then": [
+                        "url"
+                      ]
+                    }
+                  ]
+                },
+                "cover": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": "img.torrents-cover",
+                        "mode": "attribute",
+                        "attribute": "src"
+                      },
+                      "then": [
+                        "url"
+                      ]
+                    }
+                  ]
+                },
+                "seeders": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": "td.seed-arrow",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "integer"
+                      ]
+                    }
+                  ]
+                },
+                "leechers": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": "td.leech-arrow",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "integer"
+                      ]
+                    }
+                  ]
+                },
+                "author": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": ".torrents-uploader",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "trim"
+                      ]
+                    }
+                  ]
+                },
+                "publishedAt": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": ".torrents-meta-date",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "trim"
+                      ]
+                    }
+                  ]
+                },
+                "tags": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": ".torrents-tag",
+                        "mode": "texts"
+                      },
+                      "then": [
+                        "stringList"
+                      ]
+                    }
+                  ]
+                },
+                "completed": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "column": "completed"
+                      },
+                      "then": [
+                        "integer"
+                      ]
+                    }
+                  ]
+                },
+                "sizeBytes": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "column": "size"
+                      },
+                      "then": [
+                        "bytes"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/pages/account/request/target",
+          "value": "/my"
+        },
+        {
+          "op": "prepend",
+          "path": "/pages/account/parsers",
+          "value": [
+            {
+              "id": "hxpt-overview",
+              "scope": "main",
+              "fields": {
+                "username": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": ".uc-profile-card h2",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "trim"
+                      ]
+                    }
+                  ]
+                },
+                "accountId": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": "a[href^=\"/users/\"]",
+                        "mode": "attribute",
+                        "attribute": "href"
+                      },
+                      "then": [
+                        {
+                          "regex": "^/users/([0-9]+)$",
+                          "group": 1
+                        },
+                        "identifier"
+                      ]
+                    }
+                  ]
+                },
+                "ratio": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": ".uc-ratio-card__value",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "ratio"
+                      ]
+                    }
+                  ]
+                },
+                "uploadedBytes": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": ".uc-metric--upload dd",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "bytes"
+                      ]
+                    }
+                  ]
+                },
+                "downloadedBytes": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": ".uc-metric--download dd",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "bytes"
+                      ]
+                    }
+                  ]
+                },
+                "bonus": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": ".uc-metric--bonus dd",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "decimal"
+                      ]
+                    }
+                  ]
+                },
+                "seeding": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": ".uc-metric--active small",
+                        "mode": "text"
+                      },
+                      "then": [
+                        {
+                          "regex": "做种 *([0-9]+)",
+                          "group": 1
+                        },
+                        "integer"
+                      ]
+                    }
+                  ]
+                },
+                "leeching": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": ".uc-metric--active small",
+                        "mode": "text"
+                      },
+                      "then": [
+                        {
+                          "regex": "下载 *([0-9]+)",
+                          "group": 1
+                        },
+                        "integer"
+                      ]
+                    }
+                  ]
+                },
+                "level": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": ".uc-level-card strong",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "trim"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "hxpt-user-menu",
+              "scope": ".usermenu",
+              "fields": {
+                "username": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": "a.usermenu__name",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "trim"
+                      ]
+                    }
+                  ]
+                },
+                "level": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": ".sticker",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "trim"
+                      ]
+                    }
+                  ]
+                },
+                "accountId": {
+                  "candidates": [
+                    {
+                      "id": "primary",
+                      "read": {
+                        "css": "a.usermenu__name",
+                        "mode": "attribute",
+                        "attribute": "href"
+                      },
+                      "then": [
+                        {
+                          "regex": "^/users/([0-9]+)$",
+                          "group": 1
+                        },
+                        "identifier"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
         },
         {
           "op": "prepend",
