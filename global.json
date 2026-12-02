@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "type": "global",
   "id": "pocket-evo.web-rules",
-  "code": 56,
-  "publishedAt": 1795620675,
+  "code": 57,
+  "publishedAt": 1796142539,
   "compatibility": {
     "engine": 1,
     "features": []
@@ -9230,8 +9230,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "piggo",
-      "code": 3,
-      "publishedAt": 1792046231,
+      "code": 4,
+      "publishedAt": 1796142539,
       "architecture": "nexusphp",
       "domains": [
         "piggo.me"
@@ -9263,7 +9263,8 @@
               "episodic": "18",
               "dolby": "9",
               "hdr": "7",
-              "bilingual-subtitles": "21"
+              "bilingual-subtitles": "21",
+              "atmos": 12
             }
           }
         }
@@ -9453,8 +9454,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "pterclub",
-      "code": 3,
-      "publishedAt": 1792046231,
+      "code": 4,
+      "publishedAt": 1796142539,
       "architecture": "nexusphp",
       "domains": [
         "pterclub.net"
@@ -9484,7 +9485,8 @@
               "cantonese": "tag_cantonese=yes",
               "chinese-subtitles": "tag_chinesesub=yes",
               "diy": "tag_doityourself=yes",
-              "original": "tag_personalrip=yes"
+              "original": "tag_personalrip=yes",
+              "self-purchased": "tag_buyitmyself=yes"
             },
             "encoding": "parameter"
           }
@@ -10224,8 +10226,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "cpt",
-      "code": 3,
-      "publishedAt": 1792046231,
+      "code": 4,
+      "publishedAt": 1796142539,
       "architecture": "nexusphp",
       "domains": [
         "cc.mypt.cc"
@@ -10254,7 +10256,8 @@
               "diy": "4",
               "chinese-subtitles": "5",
               "completed": "13",
-              "hdr": "7"
+              "hdr": "7",
+              "long-term-seeding": 3
             }
           }
         }
@@ -10441,8 +10444,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "march",
-      "code": 3,
-      "publishedAt": 1792046231,
+      "code": 4,
+      "publishedAt": 1796142539,
       "architecture": "nexusphp",
       "domains": [
         "duckboobee.org"
@@ -10472,7 +10475,8 @@
               "dolby": "13",
               "completed": "8",
               "official-release": "3",
-              "hdr": "7"
+              "hdr": "7",
+              "official-subtitle-group": 11
             }
           }
         }
@@ -10616,8 +10620,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "ggpt",
-      "code": 3,
-      "publishedAt": 1792046231,
+      "code": 4,
+      "publishedAt": 1796142539,
       "architecture": "nexusphp",
       "domains": [
         "www.gamegamept.com"
@@ -10642,7 +10646,44 @@
             "map": {
               "premiere": "2",
               "no-repost": "1",
-              "chinese-localized": "22"
+              "chinese-localized": "22",
+              "platform-linux": "48",
+              "platform-mac": "47",
+              "platform-switch-2": "82",
+              "platform-switch": "30",
+              "platform-wii-wii-u": "35",
+              "platform-nds-3ds": "32",
+              "platform-gb-gbc-gba": "33",
+              "platform-psp-vita": "40",
+              "platform-ps1-ps2-ps3": "27",
+              "platform-playstation-4": "26",
+              "platform-playstation-5": "25",
+              "game-merchandise": "19",
+              "game-0day": "51",
+              "game-updates-patches": "50",
+              "game-port": "81",
+              "game-virtual-machine": "79",
+              "game-split-archive": "53",
+              "game-disc-image": "52",
+              "game-rhythm": "60",
+              "filter-sport": "59",
+              "filter-action": "54",
+              "game-sandbox": "18",
+              "game-retro": "16",
+              "software-puzzle": "14",
+              "game-real-time-strategy": "13",
+              "software-simulation": "12",
+              "game-racing": "11",
+              "filter-adventure": "10",
+              "game-shooter": "9",
+              "software-roleplaying": "8",
+              "language-simplified-chinese": "24",
+              "language-traditional-chinese": "23",
+              "language-japanese": "21",
+              "language-english": "20",
+              "ggpt-low-g-value": "61",
+              "ggpt-up": "41",
+              "game-recommended-version": "80"
             }
           }
         }
@@ -11574,8 +11615,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "vclib",
-      "code": 1,
-      "publishedAt": 1792254902,
+      "code": 2,
+      "publishedAt": 1796142539,
       "architecture": "nexusphp",
       "domains": [
         "pt.vclib.online"
@@ -11599,7 +11640,19 @@
             "input": "tag",
             "map": {
               "no-repost": 1,
-              "original": 15
+              "original": 15,
+              "self-purchased": 2,
+              "physical-edition-source": 4,
+              "digital-edition-source": 5,
+              "vocaloid-japanese": 6,
+              "bonus-content": 13,
+              "has-lyrics": 11,
+              "vocaloid-chinese": 10,
+              "quadimension": 7,
+              "classic": 16,
+              "needs-replacement": 14,
+              "vsinger": 9,
+              "incomplete-information": 8
             }
           }
         }
@@ -11641,8 +11694,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "longpt",
-      "code": 1,
-      "publishedAt": 1792254902,
+      "code": 2,
+      "publishedAt": 1796142539,
       "architecture": "nexusphp",
       "domains": [
         "longpt.org"
@@ -11675,7 +11728,14 @@
               "completed": 8,
               "dolby": 10,
               "episodic": 12,
-              "pure-version": 17
+              "pure-version": 17,
+              "english-subtitles": 9,
+              "piggo-zero-magic": 18,
+              "high-frame-rate": 16,
+              "high-bitrate": 15,
+              "longpt-zhencai-max": 14,
+              "longpt-high-score": 13,
+              "piggo-special-effects": 11
             }
           }
         }
@@ -11685,8 +11745,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "playlet",
-      "code": 1,
-      "publishedAt": 1792254902,
+      "code": 2,
+      "publishedAt": 1796142539,
       "architecture": "nexusphp",
       "domains": [
         "playlet.cc"
@@ -11710,7 +11770,12 @@
             "input": "tag",
             "map": {
               "no-repost": 1,
-              "official-release": 3
+              "official-release": 3,
+              "merged-release": 10,
+              "scraped-metadata": 11,
+              "exclusive-release": 12,
+              "motion-comic": 13,
+              "comics": 14
             }
           }
         }
@@ -25555,8 +25620,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "pandapt",
-      "code": 1,
-      "publishedAt": 1792766271,
+      "code": 2,
+      "publishedAt": 1796142539,
       "architecture": "nexusphp",
       "domains": [
         "pandapt.net"
@@ -25592,7 +25657,14 @@
               "cantonese": 13,
               "pure-version": 16,
               "episodic": 17,
-              "resident": 20
+              "resident": 20,
+              "landscape": 2,
+              "on-request": 11,
+              "piggo-special-effects": 12,
+              "hdr-vivid": 15,
+              "filter-hybrid-log-gamma": 22,
+              "portrait": 23,
+              "self-purchased": 14
             }
           }
         }
@@ -25602,8 +25674,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "hdkylin",
-      "code": 1,
-      "publishedAt": 1792766271,
+      "code": 2,
+      "publishedAt": 1796142539,
       "architecture": "nexusphp",
       "domains": [
         "www.hdkyl.in",
@@ -25641,7 +25713,8 @@
               "4k": 11,
               "resident": 15,
               "completed": 16,
-              "episodic": 19
+              "episodic": 19,
+              "english-subtitles": 18
             }
           }
         }
