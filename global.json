@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "type": "global",
   "id": "pocket-evo.web-rules",
-  "code": 56,
-  "publishedAt": 1795620675,
+  "code": 66,
+  "publishedAt": 1797229200,
   "compatibility": {
     "engine": 1,
     "features": []
@@ -5400,6 +5400,873 @@
     {
       "schemaVersion": 1,
       "type": "site",
+      "id": "railgunpt",
+      "code": 1,
+      "publishedAt": 1797229200,
+      "architecture": "nexusphp",
+      "domains": [
+        "bilibili.download"
+      ],
+      "compatibility": {
+        "engine": 1,
+        "features": [
+          "scoped-element-position.v1"
+        ]
+      },
+      "base": {
+        "minCode": 18
+      },
+      "patches": [
+        {
+          "op": "prepend",
+          "path": "/pages/account/parsers",
+          "value": [
+            {
+              "id": "railgun-card",
+              "scope": ".nx-user-card",
+              "fields": {
+                "accountId": {
+                  "candidates": [
+                    {
+                      "id": "native",
+                      "read": {
+                        "css": ".nx-uc-name a[href*=\"userdetails.php?id=\"]",
+                        "mode": "attribute",
+                        "attribute": "href"
+                      },
+                      "then": [
+                        {
+                          "queryParam": "id"
+                        },
+                        "identifier"
+                      ]
+                    }
+                  ]
+                },
+                "accountUrl": {
+                  "candidates": [
+                    {
+                      "id": "native",
+                      "read": {
+                        "css": ".nx-uc-name a[href*=\"userdetails.php?id=\"]",
+                        "mode": "attribute",
+                        "attribute": "href"
+                      },
+                      "then": [
+                        "url"
+                      ]
+                    }
+                  ]
+                },
+                "username": {
+                  "candidates": [
+                    {
+                      "id": "native",
+                      "read": {
+                        "css": ".nx-uc-name a[href*=\"userdetails.php?id=\"]",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "trim"
+                      ]
+                    }
+                  ]
+                },
+                "level": {
+                  "candidates": [
+                    {
+                      "id": "native",
+                      "read": {
+                        "css": ".nx-uc-level b",
+                        "mode": "attribute",
+                        "attribute": "class"
+                      },
+                      "then": [
+                        {
+                          "regex": "([A-Za-z_]+)_Name",
+                          "group": 1
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "uploadedBytes": {
+                  "candidates": [
+                    {
+                      "id": "native",
+                      "read": {
+                        "css": ":scope > div.nx-uc-stats > div:nth-child(1) > b",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "bytes"
+                      ]
+                    }
+                  ]
+                },
+                "downloadedBytes": {
+                  "candidates": [
+                    {
+                      "id": "native",
+                      "read": {
+                        "css": ":scope > div.nx-uc-stats > div:nth-child(2) > b",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "bytes"
+                      ]
+                    }
+                  ]
+                },
+                "ratio": {
+                  "candidates": [
+                    {
+                      "id": "native",
+                      "read": {
+                        "css": ":scope > div.nx-uc-stats > div:nth-child(3) > b",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "ratio"
+                      ]
+                    }
+                  ]
+                },
+                "seeding": {
+                  "candidates": [
+                    {
+                      "id": "native",
+                      "read": {
+                        "css": ".nx-uc-up",
+                        "mode": "text"
+                      },
+                      "then": [
+                        {
+                          "regex": "([0-9][0-9,]*(?:\\.[0-9]+)?)",
+                          "group": 1
+                        },
+                        "integer"
+                      ]
+                    }
+                  ]
+                },
+                "leeching": {
+                  "candidates": [
+                    {
+                      "id": "native",
+                      "read": {
+                        "css": ".nx-uc-down",
+                        "mode": "text"
+                      },
+                      "then": [
+                        {
+                          "regex": "([0-9][0-9,]*(?:\\.[0-9]+)?)",
+                          "group": 1
+                        },
+                        "integer"
+                      ]
+                    }
+                  ]
+                },
+                "bonus": {
+                  "candidates": [
+                    {
+                      "id": "native",
+                      "read": {
+                        "css": ".nx-uc-bonus",
+                        "mode": "text"
+                      },
+                      "then": [
+                        {
+                          "regex": "([0-9][0-9,]*(?:\\.[0-9]+)?)",
+                          "group": 1
+                        },
+                        "decimal"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "op": "prepend",
+          "path": "/pages/list/states/empty",
+          "value": [
+            {
+              "css": "td.text",
+              "text": "^\\s*没有种子。请用准确的关键字重试。\\s*$"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "type": "site",
+      "id": "hdcity",
+      "code": 2,
+      "publishedAt": 1797225600,
+      "architecture": "nexusphp",
+      "domains": [
+        "hdcity.city"
+      ],
+      "compatibility": {
+        "engine": 1,
+        "features": [
+          "tag-filter.v1"
+        ]
+      },
+      "base": {
+        "minCode": 18
+      },
+      "patches": [
+        {
+          "op": "replace",
+          "path": "/pages/list/request/query",
+          "value": [
+            {
+              "param": "page",
+              "input": "page",
+              "offset": -1
+            },
+            {
+              "param": "iwannaseethis",
+              "input": "query"
+            },
+            {
+              "param": "sort",
+              "input": "sort",
+              "map": {
+                "publishedAt": 4,
+                "sizeBytes": 5,
+                "seeders": 7,
+                "leechers": 8,
+                "completed": 6
+              }
+            },
+            {
+              "param": "type",
+              "input": "direction"
+            },
+            {
+              "param": "cat",
+              "input": "category"
+            },
+            {
+              "param": "tags",
+              "input": "tag",
+              "id": "resource-tag",
+              "map": {
+                "filter-drama": "剧情/Drama",
+                "filter-adventure": "冒险/Adventure",
+                "filter-mystery": "悬疑/Mystery",
+                "filter-action": "动作/Action",
+                "filter-romance": "爱情/Romance",
+                "filter-comedy": "喜剧/Comedy",
+                "filter-crime": "犯罪/Crime",
+                "filter-thriller": "惊悚/Thriller",
+                "filter-family": "家庭/Family",
+                "filter-animation": "动画/Animation",
+                "filter-documentary": "记录/Documentary",
+                "filter-war": "战争/War",
+                "filter-history": "历史/History",
+                "filter-fantasy": "奇幻/Fantasy",
+                "filter-science-fiction": "科幻/Sci-Fi"
+              }
+            },
+            {
+              "param": "spstate",
+              "input": "promotion",
+              "map": {
+                "normal": 1,
+                "free": 2,
+                "double-upload": 3,
+                "double-free": 4,
+                "half-download": 5,
+                "double-half": 6,
+                "thirty-percent": 7
+              }
+            }
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/pages/list/parsers",
+          "value": [
+            {
+              "id": "city",
+              "layout": {
+                "kind": "elements",
+                "items": ".mitem"
+              },
+              "fields": {
+                "resourceId": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": ".mtop a[href*=\"t-\"]",
+                        "mode": "attribute",
+                        "attribute": "href"
+                      },
+                      "then": [
+                        {
+                          "regex": "t-(\\d+)",
+                          "group": 1
+                        },
+                        "identifier"
+                      ]
+                    }
+                  ]
+                },
+                "title": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": ".mtop a[href*=\"t-\"]",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "trim"
+                      ]
+                    }
+                  ]
+                },
+                "detailUrl": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": ".mtop a[href*=\"t-\"]",
+                        "mode": "attribute",
+                        "attribute": "href"
+                      },
+                      "then": [
+                        "url"
+                      ]
+                    }
+                  ]
+                },
+                "downloadUrl": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": ".mbottom a[href*=\"download?id=\"]",
+                        "mode": "attribute",
+                        "attribute": "href"
+                      },
+                      "then": [
+                        "url"
+                      ]
+                    }
+                  ]
+                },
+                "subtitle": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": ".mtitle",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "trim"
+                      ]
+                    }
+                  ]
+                },
+                "cover": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": ".mcontent img[title=\"Poster\"]",
+                        "mode": "attribute",
+                        "attribute": "src"
+                      },
+                      "then": [
+                        "url"
+                      ]
+                    }
+                  ]
+                },
+                "author": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": ".mtop .citizen font",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "trim"
+                      ]
+                    }
+                  ]
+                },
+                "publishedAt": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": ".mtop > div:last-child",
+                        "mode": "text",
+                        "exclude": [
+                          "span"
+                        ]
+                      },
+                      "then": [
+                        {
+                          "regex": "(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})",
+                          "group": 1
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "sizeBytes": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": ".mbottom .mbelement > i.ForestGreen",
+                        "mode": "followingText"
+                      },
+                      "then": [
+                        "bytes"
+                      ]
+                    }
+                  ]
+                },
+                "seeders": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": ".mbottom a[title*=\"Seeders\"]",
+                        "mode": "text",
+                        "exclude": [
+                          "i"
+                        ]
+                      },
+                      "then": [
+                        "integer"
+                      ]
+                    }
+                  ]
+                },
+                "leechers": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": ".mbottom a[title*=\"Leechers\"]",
+                        "mode": "text",
+                        "exclude": [
+                          "i"
+                        ]
+                      },
+                      "then": [
+                        "integer"
+                      ]
+                    }
+                  ]
+                },
+                "completed": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": ".mbottom a[title*=\"Snatched\"]",
+                        "mode": "text",
+                        "exclude": [
+                          "i"
+                        ]
+                      },
+                      "then": [
+                        "integer"
+                      ]
+                    }
+                  ]
+                },
+                "pinned": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": ".mtop i[title=\"Sticky\"]",
+                        "mode": "exists"
+                      },
+                      "then": [
+                        {
+                          "lookup": {
+                            "true": true
+                          },
+                          "unknown": "missing"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "tags": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": ".mtags span[title=\"Tag\"]",
+                        "mode": "texts"
+                      },
+                      "then": [
+                        "stringList"
+                      ]
+                    }
+                  ]
+                },
+                "downloadFactor": {
+                  "candidates": [
+                    {
+                      "id": "factor0",
+                      "read": {
+                        "css": ".bfree, .btwoupfree",
+                        "mode": "exists"
+                      },
+                      "then": [
+                        {
+                          "lookup": {
+                            "true": 0
+                          },
+                          "unknown": "missing"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "factor1",
+                      "read": {
+                        "css": ".bhalfdown, .btwouphalfdown",
+                        "mode": "exists"
+                      },
+                      "then": [
+                        {
+                          "lookup": {
+                            "true": 0.5
+                          },
+                          "unknown": "missing"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "factor2",
+                      "read": {
+                        "css": ".bthirdown",
+                        "mode": "exists"
+                      },
+                      "then": [
+                        {
+                          "lookup": {
+                            "true": 0.3
+                          },
+                          "unknown": "missing"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "uploadFactor": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": ".btwoup, .btwoupfree, .btwouphalfdown",
+                        "mode": "exists"
+                      },
+                      "then": [
+                        {
+                          "lookup": {
+                            "true": 2
+                          },
+                          "unknown": "missing"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "promotionRemainingSeconds": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": ".mpromo",
+                        "mode": "attribute",
+                        "attribute": "title"
+                      },
+                      "then": [
+                        "durationSeconds"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/pages/account/parsers",
+          "value": [
+            {
+              "id": "panel",
+              "scope": ".button-group",
+              "fields": {
+                "username": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": "a[href*=\"userdetails\"] strong",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "trim"
+                      ]
+                    }
+                  ]
+                },
+                "ratio": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": "i[title^=\"Ratio\"]",
+                        "mode": "followingText"
+                      },
+                      "then": [
+                        "ratio"
+                      ]
+                    }
+                  ]
+                },
+                "uploadedBytes": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": "i[title^=\"Uploaded\"]",
+                        "mode": "followingText"
+                      },
+                      "then": [
+                        "bytes"
+                      ]
+                    }
+                  ]
+                },
+                "downloadedBytes": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": "i[title^=\"Downloaded\"]",
+                        "mode": "followingText"
+                      },
+                      "then": [
+                        "bytes"
+                      ]
+                    }
+                  ]
+                },
+                "seeding": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": "span[title=\"Torrents Seeding\"]",
+                        "mode": "text",
+                        "exclude": [
+                          "i"
+                        ]
+                      },
+                      "then": [
+                        "integer"
+                      ]
+                    }
+                  ]
+                },
+                "bonus": {
+                  "candidates": [
+                    {
+                      "id": "bonus-link",
+                      "read": {
+                        "css": "a[href$=\"mybonus\"] > i",
+                        "mode": "followingText"
+                      },
+                      "then": [
+                        "decimal"
+                      ]
+                    }
+                  ]
+                },
+                "leeching": {
+                  "candidates": [
+                    {
+                      "id": "value",
+                      "read": {
+                        "css": "span[title=\"Torrents Leeching\"]",
+                        "mode": "text",
+                        "exclude": [
+                          "i"
+                        ]
+                      },
+                      "then": [
+                        "integer"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "op": "replace",
+          "path": "/pages/list/states/empty",
+          "value": [
+            {
+              "css": "h3",
+              "text": "^\\s*No matching\\.\\s*$"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "type": "site",
+      "id": "hdvideo",
+      "code": 1,
+      "publishedAt": 1797217200,
+      "architecture": "nexusphp",
+      "domains": [
+        "hdvideo.top"
+      ],
+      "compatibility": {
+        "engine": 1,
+        "features": [
+          "tag-filter.v1",
+          "map-merge.v1"
+        ]
+      },
+      "base": {
+        "minCode": 18
+      },
+      "patches": [
+        {
+          "op": "merge",
+          "path": "/pages/list/request/query/resource-tag/map",
+          "value": {
+            "no-repost": 1,
+            "official-release": 3,
+            "ongoing": 28,
+            "completed": 17,
+            "original": 18,
+            "premiere": 29,
+            "short-drama": 31,
+            "mandarin": 5,
+            "cantonese": 10,
+            "chinese-subtitles": 6,
+            "piggo-special-effects": 19,
+            "diy": 22,
+            "dolby": 12,
+            "hdr": 11,
+            "hdr-plus": 20,
+            "hdr-vivid": 27,
+            "on-request": 21,
+            "piggo-zero-magic": 15,
+            "restricted-repost": 9,
+            "comic-drama": 30,
+            "ai-simulation": 32,
+            "hlg": 13,
+            "original-source": 8,
+            "golden-torrent": 16,
+            "music-video": 23,
+            "live-show": 24,
+            "concert": 26,
+            "music-album": 25
+          }
+        },
+        {
+          "op": "prepend",
+          "path": "/pages/list/parsers/semantic/fields/cover/candidates",
+          "value": [
+            {
+              "id": "hdvideo-cover",
+              "read": {
+                "css": ".torrent-card-cover-source[data-cover]",
+                "mode": "attribute",
+                "attribute": "data-cover"
+              },
+              "then": [
+                "url"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "prepend",
+          "path": "/pages/list/parsers/semantic/fields/subtitle/candidates",
+          "value": [
+            {
+              "id": "hdvideo-subtitle",
+              "read": {
+                "css": ".tt-sub",
+                "mode": "text"
+              },
+              "then": [
+                "trim"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "prepend",
+          "path": "/pages/list/parsers/anchor/fields/cover/candidates",
+          "value": [
+            {
+              "id": "hdvideo-cover",
+              "read": {
+                "css": ".torrent-card-cover-source[data-cover]",
+                "mode": "attribute",
+                "attribute": "data-cover"
+              },
+              "then": [
+                "url"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "prepend",
+          "path": "/pages/list/parsers/anchor/fields/subtitle/candidates",
+          "value": [
+            {
+              "id": "hdvideo-subtitle",
+              "read": {
+                "css": ".tt-sub",
+                "mode": "text"
+              },
+              "then": [
+                "trim"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "type": "site",
       "id": "hdtime",
       "code": 9,
       "publishedAt": 1792046231,
@@ -9230,8 +10097,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "piggo",
-      "code": 3,
-      "publishedAt": 1792046231,
+      "code": 4,
+      "publishedAt": 1796142539,
       "architecture": "nexusphp",
       "domains": [
         "piggo.me"
@@ -9263,7 +10130,8 @@
               "episodic": "18",
               "dolby": "9",
               "hdr": "7",
-              "bilingual-subtitles": "21"
+              "bilingual-subtitles": "21",
+              "atmos": 12
             }
           }
         }
@@ -9453,8 +10321,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "pterclub",
-      "code": 3,
-      "publishedAt": 1792046231,
+      "code": 4,
+      "publishedAt": 1796142539,
       "architecture": "nexusphp",
       "domains": [
         "pterclub.net"
@@ -9484,7 +10352,8 @@
               "cantonese": "tag_cantonese=yes",
               "chinese-subtitles": "tag_chinesesub=yes",
               "diy": "tag_doityourself=yes",
-              "original": "tag_personalrip=yes"
+              "original": "tag_personalrip=yes",
+              "self-purchased": "tag_buyitmyself=yes"
             },
             "encoding": "parameter"
           }
@@ -10224,8 +11093,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "cpt",
-      "code": 3,
-      "publishedAt": 1792046231,
+      "code": 4,
+      "publishedAt": 1796142539,
       "architecture": "nexusphp",
       "domains": [
         "cc.mypt.cc"
@@ -10254,7 +11123,8 @@
               "diy": "4",
               "chinese-subtitles": "5",
               "completed": "13",
-              "hdr": "7"
+              "hdr": "7",
+              "long-term-seeding": 3
             }
           }
         }
@@ -10441,8 +11311,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "march",
-      "code": 3,
-      "publishedAt": 1792046231,
+      "code": 4,
+      "publishedAt": 1796142539,
       "architecture": "nexusphp",
       "domains": [
         "duckboobee.org"
@@ -10472,7 +11342,8 @@
               "dolby": "13",
               "completed": "8",
               "official-release": "3",
-              "hdr": "7"
+              "hdr": "7",
+              "official-subtitle-group": 11
             }
           }
         }
@@ -10616,8 +11487,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "ggpt",
-      "code": 3,
-      "publishedAt": 1792046231,
+      "code": 4,
+      "publishedAt": 1796142539,
       "architecture": "nexusphp",
       "domains": [
         "www.gamegamept.com"
@@ -10642,7 +11513,44 @@
             "map": {
               "premiere": "2",
               "no-repost": "1",
-              "chinese-localized": "22"
+              "chinese-localized": "22",
+              "platform-linux": "48",
+              "platform-mac": "47",
+              "platform-switch-2": "82",
+              "platform-switch": "30",
+              "platform-wii-wii-u": "35",
+              "platform-nds-3ds": "32",
+              "platform-gb-gbc-gba": "33",
+              "platform-psp-vita": "40",
+              "platform-ps1-ps2-ps3": "27",
+              "platform-playstation-4": "26",
+              "platform-playstation-5": "25",
+              "game-merchandise": "19",
+              "game-0day": "51",
+              "game-updates-patches": "50",
+              "game-port": "81",
+              "game-virtual-machine": "79",
+              "game-split-archive": "53",
+              "game-disc-image": "52",
+              "game-rhythm": "60",
+              "filter-sport": "59",
+              "filter-action": "54",
+              "game-sandbox": "18",
+              "game-retro": "16",
+              "software-puzzle": "14",
+              "game-real-time-strategy": "13",
+              "software-simulation": "12",
+              "game-racing": "11",
+              "filter-adventure": "10",
+              "game-shooter": "9",
+              "software-roleplaying": "8",
+              "language-simplified-chinese": "24",
+              "language-traditional-chinese": "23",
+              "language-japanese": "21",
+              "language-english": "20",
+              "ggpt-low-g-value": "61",
+              "ggpt-up": "41",
+              "game-recommended-version": "80"
             }
           }
         }
@@ -11574,8 +12482,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "vclib",
-      "code": 1,
-      "publishedAt": 1792254902,
+      "code": 2,
+      "publishedAt": 1796142539,
       "architecture": "nexusphp",
       "domains": [
         "pt.vclib.online"
@@ -11599,7 +12507,19 @@
             "input": "tag",
             "map": {
               "no-repost": 1,
-              "original": 15
+              "original": 15,
+              "self-purchased": 2,
+              "physical-edition-source": 4,
+              "digital-edition-source": 5,
+              "vocaloid-japanese": 6,
+              "bonus-content": 13,
+              "has-lyrics": 11,
+              "vocaloid-chinese": 10,
+              "quadimension": 7,
+              "classic": 16,
+              "needs-replacement": 14,
+              "vsinger": 9,
+              "incomplete-information": 8
             }
           }
         }
@@ -11641,8 +12561,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "longpt",
-      "code": 1,
-      "publishedAt": 1792254902,
+      "code": 2,
+      "publishedAt": 1796142539,
       "architecture": "nexusphp",
       "domains": [
         "longpt.org"
@@ -11675,7 +12595,14 @@
               "completed": 8,
               "dolby": 10,
               "episodic": 12,
-              "pure-version": 17
+              "pure-version": 17,
+              "english-subtitles": 9,
+              "piggo-zero-magic": 18,
+              "high-frame-rate": 16,
+              "high-bitrate": 15,
+              "longpt-zhencai-max": 14,
+              "longpt-high-score": 13,
+              "piggo-special-effects": 11
             }
           }
         }
@@ -11685,8 +12612,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "playlet",
-      "code": 1,
-      "publishedAt": 1792254902,
+      "code": 2,
+      "publishedAt": 1796142539,
       "architecture": "nexusphp",
       "domains": [
         "playlet.cc"
@@ -11710,7 +12637,12 @@
             "input": "tag",
             "map": {
               "no-repost": 1,
-              "official-release": 3
+              "official-release": 3,
+              "merged-release": 10,
+              "scraped-metadata": 11,
+              "exclusive-release": 12,
+              "motion-comic": 13,
+              "comics": 14
             }
           }
         }
@@ -20386,8 +21318,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "gazelle.passthepopcorn",
-      "code": 5,
-      "publishedAt": 1792511410,
+      "code": 6,
+      "publishedAt": 1797228000,
       "architecture": "gazelle",
       "domains": [
         "passthepopcorn.me"
@@ -20931,6 +21863,234 @@
                   ]
                 }
               }
+            },
+            {
+              "id": "detail-group",
+              "role": "group",
+              "layout": {
+                "kind": "elements",
+                "items": "#content > .thin"
+              },
+              "fields": {
+                "resourceId": {
+                  "candidates": [
+                    {
+                      "id": "detail",
+                      "read": {
+                        "css": ":scope > div.main-column > table#torrent-table > tbody > tr.group_torrent_header:nth-child(2) > td > span > a[href*=\"torrents.php?id=\"][href*=\"torrentid=\"]",
+                        "mode": "attribute",
+                        "attribute": "href"
+                      },
+                      "then": [
+                        {
+                          "queryParam": "id"
+                        },
+                        "identifier"
+                      ]
+                    }
+                  ]
+                },
+                "title": {
+                  "candidates": [
+                    {
+                      "id": "detail",
+                      "read": {
+                        "css": "h2.page__title",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "trim"
+                      ]
+                    }
+                  ]
+                },
+                "detailUrl": {
+                  "candidates": [
+                    {
+                      "id": "detail",
+                      "read": {
+                        "css": ":scope > div.main-column > table#torrent-table > tbody > tr.group_torrent_header:nth-child(2) > td > span > a[href*=\"torrents.php?id=\"][href*=\"torrentid=\"]",
+                        "mode": "attribute",
+                        "attribute": "href"
+                      },
+                      "then": [
+                        {
+                          "regex": "^([^&]+)",
+                          "group": 1
+                        },
+                        "url"
+                      ]
+                    }
+                  ]
+                },
+                "cover": {
+                  "candidates": [
+                    {
+                      "id": "detail",
+                      "read": {
+                        "css": "img.sidebar-cover-image",
+                        "mode": "attribute",
+                        "attribute": "src"
+                      },
+                      "then": [
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "detail-edition",
+              "role": "edition",
+              "layout": {
+                "kind": "elements",
+                "items": "#torrent-table tr.group_torrent:not(.group_torrent_header)"
+              },
+              "fields": {
+                "title": {
+                  "candidates": [
+                    {
+                      "id": "detail",
+                      "read": {
+                        "css": ":scope",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "trim"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "detail-variant",
+              "role": "variant",
+              "layout": {
+                "kind": "elements",
+                "items": "#torrent-table tr.group_torrent_header"
+              },
+              "fields": {
+                "resourceId": {
+                  "candidates": [
+                    {
+                      "id": "detail",
+                      "read": {
+                        "css": "a[href*=\"torrents.php?id=\"][href*=\"torrentid=\"]",
+                        "mode": "attribute",
+                        "attribute": "href"
+                      },
+                      "then": [
+                        {
+                          "queryParam": "torrentid"
+                        },
+                        "identifier"
+                      ]
+                    }
+                  ]
+                },
+                "detailUrl": {
+                  "candidates": [
+                    {
+                      "id": "detail",
+                      "read": {
+                        "css": "a[href*=\"torrents.php?id=\"][href*=\"torrentid=\"]",
+                        "mode": "attribute",
+                        "attribute": "href"
+                      },
+                      "then": [
+                        "url"
+                      ]
+                    }
+                  ]
+                },
+                "downloadUrl": {
+                  "candidates": [
+                    {
+                      "id": "detail",
+                      "read": {
+                        "css": "a[href*=\"action=download\"][href*=\"id=\"]",
+                        "mode": "attribute",
+                        "attribute": "href"
+                      },
+                      "then": [
+                        "url"
+                      ]
+                    }
+                  ]
+                },
+                "title": {
+                  "candidates": [
+                    {
+                      "id": "detail",
+                      "read": {
+                        "css": "a.torrent-info-link",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "trim"
+                      ]
+                    }
+                  ]
+                },
+                "sizeBytes": {
+                  "candidates": [
+                    {
+                      "id": "detail",
+                      "read": {
+                        "css": ":scope > td:nth-child(2)",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "bytes"
+                      ]
+                    }
+                  ]
+                },
+                "completed": {
+                  "candidates": [
+                    {
+                      "id": "detail",
+                      "read": {
+                        "css": ":scope > td:nth-child(3)",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "integer"
+                      ]
+                    }
+                  ]
+                },
+                "seeders": {
+                  "candidates": [
+                    {
+                      "id": "detail",
+                      "read": {
+                        "css": ":scope > td:nth-child(4)",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "integer"
+                      ]
+                    }
+                  ]
+                },
+                "leechers": {
+                  "candidates": [
+                    {
+                      "id": "detail",
+                      "read": {
+                        "css": ":scope > td:nth-child(5)",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "integer"
+                      ]
+                    }
+                  ]
+                }
+              }
             }
           ]
         },
@@ -21275,6 +22435,16 @@
               ]
             }
           }
+        },
+        {
+          "op": "replace",
+          "path": "/pages/list/pagination",
+          "value": [
+            {
+              "kind": "numberedLinks",
+              "selector": "a[href*=\"page=\"]:not([href*=\"?id=\"]):not([href*=\"&id=\"])"
+            }
+          ]
         }
       ]
     },
@@ -23001,8 +24171,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "gazelle.greatposterwall",
-      "code": 4,
-      "publishedAt": 1792509607,
+      "code": 8,
+      "publishedAt": 1797216600,
       "architecture": "gazelle",
       "domains": [
         "greatposterwall.com"
@@ -23023,7 +24193,8 @@
           "tag-parameter.v1",
           "native-filter-controls.v1",
           "multi-tag-comma.v1",
-          "text-list.v1"
+          "text-list.v1",
+          "previous-row.v1"
         ]
       },
       "base": {
@@ -23204,6 +24375,17 @@
                 "title": {
                   "candidates": [
                     {
+                      "id": "movie",
+                      "read": {
+                        "css": ".TableTorrent-movieInfoTitle",
+                        "mode": "text",
+                        "scope": "previousSibling"
+                      },
+                      "then": [
+                        "trim"
+                      ]
+                    },
+                    {
                       "id": "text",
                       "read": {
                         "css": ".TorrentTitle, .TableTorrent-titleTitle",
@@ -23284,6 +24466,24 @@
                       ]
                     },
                     {
+                      "id": "stat-time",
+                      "read": {
+                        "css": ".TableTorrent-cellStatTime span[data-tooltip]",
+                        "mode": "attribute",
+                        "attribute": "data-tooltip"
+                      },
+                      "then": [
+                        {
+                          "date": {
+                            "formats": [
+                              "MMM dd yyyy, HH:mm"
+                            ],
+                            "zone": "site"
+                          }
+                        }
+                      ]
+                    },
+                    {
                       "id": "adjacent",
                       "read": {
                         "css": ".TorrentDetail-uploaderInfo > span[data-tooltip]",
@@ -23313,7 +24513,7 @@
                     {
                       "id": "text",
                       "read": {
-                        "css": ".time",
+                        "css": ".time, .TableTorrent-cellStatTime",
                         "mode": "text"
                       },
                       "then": [
@@ -23366,6 +24566,31 @@
                       ]
                     },
                     {
+                      "id": "gpw-specs",
+                      "read": {
+                        "css": ".TorrentTitle-item.resolution",
+                        "mode": "texts"
+                      },
+                      "then": [
+                        "stringList"
+                      ]
+                    },
+                    {
+                      "id": "gpw-av",
+                      "read": {
+                        "css": ".remaster_dolby_vision, .remaster_hdr10, .remaster_hdr10plus",
+                        "mode": "texts"
+                      },
+                      "then": [
+                        "stringList",
+                        {
+                          "tagAliases": {
+                            "Dolby Vision (Outline)": "dolby"
+                          }
+                        }
+                      ]
+                    },
+                    {
                       "id": "gpw-labels",
                       "read": {
                         "css": ".TorrentTitle [class*=\"tl_\"]",
@@ -23381,6 +24606,17 @@
                             "自制": "diy"
                           }
                         }
+                      ]
+                    },
+                    {
+                      "id": "movie",
+                      "read": {
+                        "css": ".TableTorrent-movieInfoTagsItem",
+                        "mode": "texts",
+                        "scope": "previousSibling"
+                      },
+                      "then": [
+                        "stringList"
                       ]
                     }
                   ],
@@ -23429,7 +24665,7 @@
                     {
                       "id": "stat",
                       "read": {
-                        "css": ".TableTorrent-cellSize",
+                        "css": ".TableTorrent-cellSize, .TableTorrent-cellStatSize",
                         "mode": "text"
                       },
                       "then": [
@@ -23443,7 +24679,7 @@
                     {
                       "id": "stat",
                       "read": {
-                        "css": ".TableTorrent-cellSnatches",
+                        "css": ".TableTorrent-cellSnatches, .TableTorrent-cellStatSnatches",
                         "mode": "text"
                       },
                       "then": [
@@ -23457,7 +24693,7 @@
                     {
                       "id": "stat",
                       "read": {
-                        "css": ".TableTorrent-cellSeeders",
+                        "css": ".TableTorrent-cellSeeders, .TableTorrent-cellStatSeeders",
                         "mode": "text"
                       },
                       "then": [
@@ -23471,7 +24707,7 @@
                     {
                       "id": "stat",
                       "read": {
-                        "css": ".TableTorrent-cellLeechers",
+                        "css": ".TableTorrent-cellLeechers, .TableTorrent-cellStatLeechers",
                         "mode": "text"
                       },
                       "then": [
@@ -23495,6 +24731,51 @@
                           },
                           "unknown": "missing"
                         }
+                      ]
+                    }
+                  ]
+                },
+                "subtitle": {
+                  "candidates": [
+                    {
+                      "id": "text",
+                      "read": {
+                        "css": ".TorrentTitle, .TableTorrent-titleTitle",
+                        "mode": "text"
+                      },
+                      "then": [
+                        "trim"
+                      ]
+                    }
+                  ]
+                },
+                "alternateTitle": {
+                  "candidates": [
+                    {
+                      "id": "original",
+                      "read": {
+                        "css": ".TableTorrent-movieInfoSubtitle",
+                        "mode": "text",
+                        "scope": "previousSibling"
+                      },
+                      "then": [
+                        "trim"
+                      ]
+                    }
+                  ]
+                },
+                "cover": {
+                  "candidates": [
+                    {
+                      "id": "movie",
+                      "read": {
+                        "css": ".TableTorrent-cellMovieInfoPoster img",
+                        "mode": "attribute",
+                        "scope": "previousSibling",
+                        "attribute": "src"
+                      },
+                      "then": [
+                        "url"
                       ]
                     }
                   ]
@@ -25555,8 +26836,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "pandapt",
-      "code": 1,
-      "publishedAt": 1792766271,
+      "code": 2,
+      "publishedAt": 1796142539,
       "architecture": "nexusphp",
       "domains": [
         "pandapt.net"
@@ -25592,7 +26873,14 @@
               "cantonese": 13,
               "pure-version": 16,
               "episodic": 17,
-              "resident": 20
+              "resident": 20,
+              "landscape": 2,
+              "on-request": 11,
+              "piggo-special-effects": 12,
+              "hdr-vivid": 15,
+              "filter-hybrid-log-gamma": 22,
+              "portrait": 23,
+              "self-purchased": 14
             }
           }
         }
@@ -25602,8 +26890,8 @@
       "schemaVersion": 1,
       "type": "site",
       "id": "hdkylin",
-      "code": 1,
-      "publishedAt": 1792766271,
+      "code": 2,
+      "publishedAt": 1796142539,
       "architecture": "nexusphp",
       "domains": [
         "www.hdkyl.in",
@@ -25641,7 +26929,8 @@
               "4k": 11,
               "resident": 15,
               "completed": 16,
-              "episodic": 19
+              "episodic": 19,
+              "english-subtitles": 18
             }
           }
         }
