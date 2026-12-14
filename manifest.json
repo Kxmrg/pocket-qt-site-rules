@@ -1,8 +1,41 @@
 {
   "schemaVersion": 2,
-  "code": 66,
-  "publishedAt": 1797229200,
-  "url": "https://raw.githubusercontent.com/Kxmrg/pocket-qt-site-rules/rules-v66/global.json",
-  "size": 890757,
-  "sha256": "65ded4163b43c9d7e8ccbfb7c7ebf3c624f1392e8bd66d8d46e1d9577125e78e"
+  "code": 67,
+  "publishedAt": 1797237138,
+  "minEngine": 1,
+  "requires": [
+    "site-isolation.v1",
+    "formatted-date.v1",
+    "resource-link-identity.v1",
+    "scoped-element-position.v1",
+    "semantic-table.v1",
+    "tag-filter.v1",
+    "tag-parameter.v1",
+    "adjacent-row.v1",
+    "deferred-group-rows.v1",
+    "embedded-records.v1",
+    "grouped-resources.v1",
+    "leading-text.v1",
+    "map-merge.v1",
+    "native-filter-controls.v1",
+    "following-content.v1",
+    "label-value.v1",
+    "promotion-end.v1",
+    "promotion-time.v1",
+    "resource-age.v1",
+    "tag-key-suffix.v1",
+    "array-tag-parameter.v1",
+    "attribute-pagination.v1",
+    "profile-page.v1"
+  ],
+  "changes": {
+    "added": [],
+    "modified": [],
+    "removed": [],
+    "architectures": []
+  },
+  "url": "https://raw.githubusercontent.com/Kxmrg/pocket-qt-site-rules/rules-v67/global.json",
+  "size": 327864,
+  "sha256": "1cda2cbd346e540a08181c4dfb59ee6ac03ffbdb095fdb5db9e025482ab2d6ae",
+  "signature": "ZGr64TJV/HRT0cWiiM8DA/ZaahlRLHUjScJ6yZc9rIE3m8ey1A/3gaMDAm6eoWF1nTxWzvYvn786DBWZsWnhAw=="
 }
