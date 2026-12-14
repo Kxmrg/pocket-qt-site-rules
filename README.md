@@ -2,9 +2,18 @@
 
 Pocket Evo 是 Pocket Qt 的完全重制版，在用户交互、站点适配、软件功能方面都进行了全面优化。之前如果站点修改了页面布局，Pocket Qt 就必须通过升级应用才能进行修复适配，Pocket Evo 开发了全新的适配引擎，可以通过在线更新适配规则直接修复，无需频繁更新应用。
 
-| 规则版本 | 更新时间（北京时间） | 支持 PT 站点 | 已测试完美适配站点 |
+| 规则版本 | 更新时间（北京时间） | 支持 PT 站点 | 适配清单站点数 |
 | --- | --- | --- | --- |
-| version 56 | 2026-11-25 23:31:15 | 200+ | 108 |
+| version 66 | 2026-12-14 14:20:00 | 200+ | 110 |
+
+**v66 更新**
+
+- 新增 HDVIDEO 和 HDCiTY（NexusPHP 兼容）。
+- RailgunPT：适配新版账户栏和空搜索结果。
+- Great Poster Wall（海豹）：修复片名、封面及统计，支持双语片名、清晰度和动态范围标签。
+- PassThePopcorn：修复精确搜索直接进入影片详情页时的版本解析。
+
+注意：v66 需要 App 支持 `previous-row.v1`，不支持该能力的旧版 App 无法导入整包。HDCiTY 的搜索和下载、海豹的双语标题显示也需要对应的 App 更新。
 
 **在线更新源：** https://raw.githubusercontent.com/Kxmrg/pocket-qt-site-rules/main/manifest.json
 
@@ -18,10 +27,10 @@ Pocket Evo 是 Pocket Qt 的完全重制版，在用户交互、站点适配、�
 
 ## 适配清单
 
-目前经测试已完美适配PT站点108个，NexusPHP、Gazelle、UNIT3D、BtiTracker 架构站点可以通过本仓库的通用规则和站点补充规则在线更新。独立架构站点适配跟随应用更新，无法在线修复。未测试的NexusPHP站点绝大部分都是可以直接导入使用的，因未测试无法获取完整的标签 ID（tag_id），Pocket Evo 会在加载资源列表的同时采集标签 ID，会造成无法筛选已加载资源列表中没有的标签。部分NexusPHP站点改动较大，如无法适配请联系我进行在线修复。
+目前适配清单收录 110 个 PT 站点，NexusPHP、Gazelle、UNIT3D、BtiTracker 架构站点可以通过本仓库的通用规则和站点补充规则在线更新。独立架构站点适配跟随应用更新，无法在线修复。未测试的NexusPHP站点绝大部分都是可以直接导入使用的，因未测试无法获取完整的标签 ID（tag_id），Pocket Evo 会在加载资源列表的同时采集标签 ID，会造成无法筛选已加载资源列表中没有的标签。部分NexusPHP站点改动较大，如无法适配请联系我进行在线修复。
 
 
-### NexusPHP 站点（72 个）
+### NexusPHP 站点（74 个）
 
 <table width="100%">
   <tr><td width="25%"><img src="images/table-spacer.png" width="2000" height="0" align="right" alt="" />1<wbr>P<wbr>T<wbr>B<wbr>A<wbr>（<wbr>壹<wbr>P<wbr>T<wbr>吧<wbr>）</td><td width="25%"><img src="images/table-spacer.png" width="2000" height="0" align="right" alt="" />A<wbr>G<wbr>S<wbr>V</td><td width="25%"><img src="images/table-spacer.png" width="2000" height="0" align="right" alt="" />a<wbr>l<wbr>i<wbr>n<wbr>g<wbr>P<wbr>T</td><td width="25%"><img src="images/table-spacer.png" width="2000" height="0" align="right" alt="" />A<wbr>u<wbr>d<wbr>i<wbr>e<wbr>n<wbr>c<wbr>e<wbr>s<wbr>（<wbr>观<wbr>众<wbr>）</td></tr>
@@ -42,6 +51,7 @@ Pocket Evo 是 Pocket Qt 的完全重制版，在用户交互、站点适配、�
   <tr><td width="25%">T<wbr>C<wbr>C<wbr>F<wbr> <wbr>/<wbr> <wbr>E<wbr>T<wbr>8</td><td width="25%">T<wbr>J<wbr>U<wbr>P<wbr>T<wbr>（<wbr>北<wbr>洋<wbr>园<wbr>）</td><td width="25%">T<wbr>L<wbr>F<wbr>B<wbr>i<wbr>t<wbr>s</td><td width="25%">T<wbr>T<wbr>G<wbr>（<wbr>听<wbr>听<wbr>歌<wbr>）</td></tr>
   <tr><td width="25%">U<wbr>2</td><td width="25%">U<wbr>B<wbr>i<wbr>t<wbr>s</td><td width="25%">V<wbr>C<wbr>-<wbr>L<wbr>i<wbr>b</td><td width="25%">星<wbr>湾</td></tr>
   <tr><td width="25%">星<wbr>陨<wbr>阁</td><td width="25%">修<wbr>道<wbr>院</td><td width="25%">X<wbr>L<wbr>o<wbr>l<wbr>i</td><td width="25%">Z<wbr>M<wbr>P<wbr>T<wbr>（<wbr>织<wbr>梦<wbr>）</td></tr>
+  <tr><td width="25%">H<wbr>D<wbr>C<wbr>i<wbr>T<wbr>Y</td><td width="25%">H<wbr>D<wbr>V<wbr>I<wbr>D<wbr>E<wbr>O</td><td width="25%"></td><td width="25%"></td></tr>
 </table>
 
 ### Gazelle 站点（12 个）
